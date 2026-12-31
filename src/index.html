@@ -508,6 +508,62 @@
     .form-status.ok { color: var(--accent-dark); }
     .form-status.err { color: #b91c1c; }
 
+    .ext-icon { display: inline-block; margin-left: 3px; font-size: 0.88em; opacity: 0.82; }
+    .desk-callout {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .desk-callout a { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+    .desk-callout a:hover { text-decoration: underline; }
+    .inq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .inq-label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--navy-dark); margin-bottom: 5px; }
+    .action-box select, .action-box input[type="email"], .action-box input[type="url"], .action-box input[type="text"], .action-box textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .action-box select:focus, .action-box input:focus, .action-box textarea:focus {
+      outline: 2px solid rgba(15, 118, 110, 0.22);
+      border-color: var(--accent);
+    }
+    .business-notice {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: #115e59;
+      margin-bottom: 12px;
+    }
+    .btn-submit {
+      padding: 10px 20px;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-submit:hover { background: var(--accent-dark); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
     /* Legal Box */
     .legal-box {
       background: var(--surface);
@@ -575,11 +631,12 @@
     <div class="nav-wrap">
       <a href="https://aivendorledger.org/" class="brand-title">AI Vendor Ledger Hub</a>
       <nav aria-label="Primary navigation">
-        <a href="https://aivendorledger.com" target="_blank" rel="noopener">aivendorledger.com</a>
-        <a href="https://euailedger.com" target="_blank" rel="noopener">euailedger.com</a>
+        <a href="https://aivendorledger.com" target="_blank" rel="noopener noreferrer">aivendorledger.com<span class="ext-icon" aria-hidden="true">&#8599;</span></a>
+        <a href="https://euailedger.com" target="_blank" rel="noopener noreferrer">euailedger.com<span class="ext-icon" aria-hidden="true">&#8599;</span></a>
         <a href="#suite">Suite</a>
         <a href="#brief">Buyer &amp; Audit Brief</a>
         <a href="#methodology">Methodology</a>
+        <a href="#inquiry">Inquiries &amp; NDA</a>
         <a href="#legal">Legal &amp; Privacy</a>
       </nav>
     </div>
@@ -610,8 +667,8 @@
           WAF opacity, machine-readable <strong>JSON Evidence Packs</strong>, and embeddable <strong>SVG verification badges</strong>.
         </p>
         <div class="meta-tag">Global AI Vendors &middot; ToS / DPA / Privacy &middot; TPRM &middot; RFC 3161</div>
-        <a class="btn btn-navy" href="https://aivendorledger.com" target="_blank" rel="noopener">
-          Open aivendorledger.com &rarr;
+        <a class="btn btn-navy" href="https://aivendorledger.com" target="_blank" rel="noopener noreferrer">
+          Open aivendorledger.com &#8599;
         </a>
         <div class="domain-caption">aivendorledger.com &mdash; Global AI Vendor Policy Observatory</div>
       </article>
@@ -628,8 +685,8 @@
           the GPAI Code of Practice, CNIL, and national algorithm registers.
         </p>
         <div class="meta-tag">EU AI Act &middot; GPAI &middot; High-Risk AI &middot; European Vendors &middot; Art. 50 / 53 / 55</div>
-        <a class="btn btn-accent" href="https://euailedger.com" target="_blank" rel="noopener">
-          Open euailedger.com &rarr;
+        <a class="btn btn-accent" href="https://euailedger.com" target="_blank" rel="noopener noreferrer">
+          Open euailedger.com &#8599;
         </a>
         <div class="domain-caption">euailedger.com &mdash; European AI &amp; EU AI Act Observatory</div>
       </article>
@@ -725,24 +782,75 @@
       </div>
     </section>
 
-    <section id="feedback" class="action-box" aria-label="Suite Source Suggestions and Corrections">
-      <h3>Suggest a Public AI Policy URL or Suite Correction</h3>
+    <section id="inquiry" class="action-box" aria-label="Client, auditor, M&amp;A and public source inquiry form">
+      <h3>Inquiries, Data Room Access &amp; Source Suggestions</h3>
       <p>
-        Spotted a missing global AI vendor document for <a href="https://aivendorledger.com" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600;text-decoration:none;">aivendorledger.com</a> or a European AI / EU AI Act source for <a href="https://euailedger.com" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:600;text-decoration:none;">euailedger.com</a>? Submit the public URL below for asynchronous review.
+        Select an inquiry type below so institutional, NDA Data Room, and compliance verification requests are routed directly to our desk separately from public source suggestions for <a href="https://aivendorledger.com" target="_blank" rel="noopener noreferrer" style="color:var(--navy);font-weight:600;text-decoration:none;">aivendorledger.com<span class="ext-icon" aria-hidden="true">&#8599;</span></a> or <a href="https://euailedger.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none;">euailedger.com<span class="ext-icon" aria-hidden="true">&#8599;</span></a>.
       </p>
-      <form id="noteForm" class="inline-form" novalidate>
-        <input type="text" id="hpField" name="hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <input type="text" id="noteText" name="message" placeholder="Edition (Global / EU), vendor or regulator name, document type, and public URL..." required />
-        <button type="submit" id="noteBtn">Send Submission</button>
+      <div class="desk-callout">
+        <span>Direct client, auditor &amp; M&amp;A desk:</span>
+        <a href="mailto:ops@aivendorledger.org">ops@aivendorledger.org</a>
+      </div>
+      <form id="noteForm" data-site-code="hub">
+        <input type="text" id="hpField" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div style="margin-bottom:12px;">
+          <label class="inq-label" for="inquiryType">Inquiry Type / Subject</label>
+          <select id="inquiryType" name="inquiry_type" required>
+            <option value="institutional_data_access">1. Institutional / Enterprise Data Access (API &amp; Time-Series)</option>
+            <option value="ma_data_room_nda">2. M&amp;A Data Room &amp; NDA Vault Inspection</option>
+            <option value="auditor_compliance_verification">3. Auditor / Compliance Verification Inquiry</option>
+            <option value="suggest_ai_vendor_source">4. Suggest Public AI Vendor Source (AVL / EUAL)</option>
+            <option value="technical_correction">5. Report Broken Link / Technical Correction</option>
+          </select>
+        </div>
+
+        <div id="businessFields">
+          <div class="business-notice">
+            <strong>Zero-Tracking Privacy Notice:</strong> Business email and organization are used <em>solely</em> to process your NDA, compliance verification, or Data Room access request, in full compliance with our zero-tracking GDPR / AVG policy.
+          </div>
+          <div class="inq-grid">
+            <div>
+              <label class="inq-label" for="bizEmail">Business Email Address *</label>
+              <input type="email" id="bizEmail" name="email" placeholder="name@organization.com" required />
+            </div>
+            <div>
+              <label class="inq-label" for="bizOrg">Organization *</label>
+              <input type="text" id="bizOrg" name="organization" placeholder="Company, law firm, or auditor" required />
+            </div>
+            <div>
+              <label class="inq-label" for="bizName">Name (optional)</label>
+              <input type="text" id="bizName" name="name" placeholder="Full name or role" />
+            </div>
+          </div>
+        </div>
+
+        <div id="publicFields" style="display:none;">
+          <div class="inq-grid">
+            <div>
+              <label class="inq-label" for="pubUrl">Public Policy / Source URL (optional)</label>
+              <input type="url" id="pubUrl" name="ref_url" placeholder="https://..." />
+            </div>
+            <div>
+              <label class="inq-label" for="pubEmail">Reply Email (optional &mdash; stays anonymous if blank)</label>
+              <input type="email" id="pubEmail" name="optional_email" placeholder="Optional reply email" />
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <label class="inq-label" for="noteText">Details / Message *</label>
+          <textarea id="noteText" name="message" rows="4" required placeholder="Describe your data access scope, NDA/Data Room inquiry, audit reference, or public AI vendor legal URL..."></textarea>
+        </div>
+        <button type="submit" id="noteBtn" class="btn-submit">Submit Securely</button>
+        <div class="micro-note" style="margin-top:8px;">Direct mail fallback: <a href="mailto:ops@aivendorledger.org" style="color:var(--accent-dark);font-weight:600;text-decoration:none;">ops@aivendorledger.org</a> &middot; Zero cookies, zero trackers.</div>
+        <div id="noteStatus" class="form-status" role="status" aria-live="polite"></div>
       </form>
-      <div class="micro-note">Asynchronous review of public URLs only. No email, cookies, or account required.</div>
-      <div id="noteStatus" class="form-status" role="status" aria-live="polite"></div>
     </section>
 
     <section id="legal" class="legal-box" aria-label="Legal Disclaimers and Zero-Tracking Privacy">
       <h3>Legal Boundaries, Disclaimers &amp; Zero-Tracking Privacy</h3>
       <p>
-        <strong>Independent &amp; Non-Affiliated:</strong> <strong>aivendorledger.org</strong>, <a href="https://aivendorledger.com" target="_blank" rel="noopener" style="color:var(--navy);font-weight:600;text-decoration:none;">aivendorledger.com</a>, and <a href="https://euailedger.com" target="_blank" rel="noopener" style="color:var(--accent-dark);font-weight:600;text-decoration:none;">euailedger.com</a> operate independently as automated technical observatories. They are not affiliated with, endorsed by, sponsored by, or acting on behalf of any AI vendor, cloud provider, European Commission body, EU AI Office, or national regulator.
+        <strong>Independent &amp; Non-Affiliated:</strong> <strong>aivendorledger.org</strong>, <a href="https://aivendorledger.com" target="_blank" rel="noopener noreferrer" style="color:var(--navy);font-weight:600;text-decoration:none;">aivendorledger.com<span class="ext-icon" aria-hidden="true">&#8599;</span></a>, and <a href="https://euailedger.com" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;text-decoration:none;">euailedger.com<span class="ext-icon" aria-hidden="true">&#8599;</span></a> operate independently as automated technical observatories. They are not affiliated with, endorsed by, sponsored by, or acting on behalf of any AI vendor, cloud provider, European Commission body, EU AI Office, or national regulator.
       </p>
       <p>
         <strong>Digest-Only &amp; Copyright Boundary:</strong> No copyrighted vendor legal texts or third-party reports are published, mirrored, or redistributed publicly across this suite or its JSON feeds, Evidence Packs, or SVG badges. Public outputs consist solely of factual technical observations (SHA-256 digests, HTTP status codes, redirect chains, timestamps, and anomaly flags). Automated checks access publicly reachable URLs via standard HTTP GET requests without auth or WAF bypass.
@@ -751,7 +859,7 @@
         <strong>No Legal Advice &amp; No Certification:</strong> All information is provided &ldquo;as is&rdquo; strictly for informational and technical audit-reference purposes. Nothing in this suite constitutes legal advice, regulatory interpretation, conformity assessment under Regulation (EU) 2024/1689 (EU AI Act), or compliance certification.
       </p>
       <p>
-        <strong>Zero-Tracking Privacy &amp; NDA-Only Private Vault:</strong> This hub sets zero tracking cookies, loads zero third-party analytics or ad scripts, and never stores visitor IP addresses or browser fingerprints. Where raw HTTP 200 public artifacts are archived internally for cryptographic hash verification, they remain in a strictly private archive accessible solely under a signed NDA for qualified due diligence.
+        <strong>Zero-Tracking Privacy &amp; NDA-Only Private Vault:</strong> This hub sets zero tracking cookies, loads zero third-party analytics or ad scripts, and never stores visitor IP addresses or browser fingerprints. Where raw HTTP 200 public artifacts are archived internally for cryptographic hash verification, they remain in a strictly private archive accessible solely under a signed NDA for qualified due diligence. Commercial, auditor, M&amp;A &amp; GDPR / AVG contact: <a href="mailto:ops@aivendorledger.org" style="color:var(--accent-dark);font-weight:600;text-decoration:none;">ops@aivendorledger.org</a>.
       </p>
     </section>
   </main>
@@ -759,15 +867,18 @@
   <footer>
     <div>
       &copy; <span id="copyrightYear">2026</span> <strong>aivendorledger.org</strong> &mdash; AI Vendor Ledger Suite Hub &middot;
-      <a href="https://aivendorledger.com" target="_blank" rel="noopener">aivendorledger.com (Global)</a> &middot;
-      <a href="https://euailedger.com" target="_blank" rel="noopener">euailedger.com (EU AI Act)</a> &middot;
+      <a href="https://aivendorledger.com" target="_blank" rel="noopener noreferrer">aivendorledger.com (Global)<span class="ext-icon" aria-hidden="true">&#8599;</span></a> &middot;
+      <a href="https://euailedger.com" target="_blank" rel="noopener noreferrer">euailedger.com (EU AI Act)<span class="ext-icon" aria-hidden="true">&#8599;</span></a> &middot;
       <a href="#suite">Suite</a> &middot;
       <a href="#brief">Buyer &amp; Audit Brief</a> &middot;
       <a href="#methodology">Methodology</a> &middot;
-      <a href="#legal">Legal &amp; Privacy</a>
+      <a href="#inquiry">Inquiries &amp; NDA</a> &middot;
+      <a href="#legal">Legal &amp; Privacy</a> &middot;
+      <a href="mailto:ops@aivendorledger.org">ops@aivendorledger.org</a> &middot;
+      <a href="https://github.com/cadan19/avl-verify" target="_blank" rel="noopener noreferrer">Verify Offline<span class="ext-icon" aria-hidden="true">&#8599;</span></a>
     </div>
     <div class="footer-sub" id="footerSub">
-      Independent, digest-only cryptographic observatory suite for AI vendor terms &amp; EU AI Act provenance. Zero tracking, zero cookies, no paywalls. &middot; Live suite: 327 sources (227 Global / 100 EU) &middot; 320 Vault-backed &middot; 327 RFC 3161 verified. &middot; Live suite: 60 sources (35 Global / 25 EU) &middot; 55 Vault-backed &middot; 60 RFC 3161 verified. &middot; Live suite: 60 sources (35 Global / 25 EU) &middot; 55 Vault-backed &middot; 60 RFC 3161 verified. &middot; Live suite: 60 sources (35 Global / 25 EU) &middot; 55 Vault-backed &middot; 60 RFC 3161 verified.
+      Independent, digest-only cryptographic observatory suite for AI vendor terms &amp; EU AI Act provenance. Zero tracking, zero cookies, no paywalls.
     </div>
   </footer>
 
@@ -791,10 +902,29 @@
     }).catch(() => {});
 
     const form = document.getElementById("noteForm");
-    const input = document.getElementById("noteText");
+    const sel = document.getElementById("inquiryType");
+    const bizBox = document.getElementById("businessFields");
+    const pubBox = document.getElementById("publicFields");
+    const bizEmail = document.getElementById("bizEmail");
+    const bizOrg = document.getElementById("bizOrg");
     const hpInput = document.getElementById("hpField");
     const btn = document.getElementById("noteBtn");
     const statusEl = document.getElementById("noteStatus");
+    const BIZ_TYPES = {
+      institutional_data_access: true,
+      ma_data_room_nda: true,
+      auditor_compliance_verification: true
+    };
+
+    function syncInquiryFields() {
+      const isBiz = Boolean(BIZ_TYPES[sel.value]);
+      bizBox.style.display = isBiz ? "" : "none";
+      pubBox.style.display = isBiz ? "none" : "";
+      bizEmail.required = isBiz;
+      bizOrg.required = isBiz;
+    }
+    sel.addEventListener("change", syncInquiryFields);
+    syncInquiryFields();
 
     function showStatus(msg, isError) {
       statusEl.textContent = msg;
@@ -805,15 +935,19 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (hpInput.value.trim()) return;
+      if (!form.reportValidity()) return;
 
-      const message = input.value.trim();
+      const fd = new FormData(form);
+      const inquiry_type = String(fd.get("inquiry_type") || "institutional_data_access");
+      const isBiz = Boolean(BIZ_TYPES[inquiry_type]);
+      const message = String(fd.get("message") || "").trim();
       if (!message) {
-        showStatus("Please enter a vendor name, document type, or public URL.", true);
+        showStatus("Please enter details or a public URL.", true);
         return;
       }
 
       btn.disabled = true;
-      btn.textContent = "Sending...";
+      btn.textContent = "Submitting...";
       statusEl.style.display = "none";
 
       try {
@@ -821,24 +955,30 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            topic: "[AI Vendor Ledger Hub] Source / Suite Submission",
-            email: "",
-            message
+            inquiry_type,
+            site_code: form.getAttribute("data-site-code") || "hub",
+            email: String(isBiz ? (fd.get("email") || "") : (fd.get("optional_email") || "")).trim(),
+            organization: String(isBiz ? (fd.get("organization") || "") : "").trim(),
+            name: String(isBiz ? (fd.get("name") || "") : "").trim(),
+            url: String(!isBiz ? (fd.get("ref_url") || "") : "").trim() || window.location.href,
+            message,
+            website: String(fd.get("website") || "")
           })
         });
 
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok !== false) {
           form.reset();
-          showStatus("Thank you. Logged for asynchronous verification against public URLs.", false);
+          syncInquiryFields();
+          showStatus("Thank you — received securely by ops@aivendorledger.org.", false);
         } else {
-          showStatus(data.error || "Submission could not be validated.", true);
+          showStatus(data.error || "Could not submit. Please email ops@aivendorledger.org.", true);
         }
       } catch (_) {
-        showStatus("Could not send right now. Please try again shortly.", true);
+        showStatus("Network error. Please email ops@aivendorledger.org.", true);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Send Submission";
+        btn.textContent = "Submit Securely";
       }
     });
   </script>
