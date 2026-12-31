@@ -1,17 +1,14 @@
-# AI Vendor Ledger
+# AI Vendor Ledger — Global Observatory Hub (aivendorledger.org)
 
-Independent, append-only public digest index tracking Terms of Service, Privacy Policies, and Data Processing Addenda (DPAs) across major AI vendors.
+Static SEO pre-renderer and automated Cloudflare Pages deployment pipeline for **https://aivendorledger.org**.
 
-- **Live Ledger:** https://aivendorledger.org/
-- **JSON Feed:** https://aivendorledger.org/api/latest.json
-- **RSS Feed (Verified Changes):** https://aivendorledger.org/changes.xml
+## Autonomous Daily Rebuild
 
-## Design Principles
-- **Digest-only:** Records HTTP status, redirect chains, byte length, UTC timestamps, and SHA-256 hashes. No full-text republication or scraping behind logins.
-- **Per-source hash chains:** Every snapshot links to the previous entry for that `canonical_key` via `prev_hash` and `row_hash`.
-- **Honest error handling:** WAF blocks (`blocked_waf`) and HTTP/network errors explicitly log `sha256: null` and `changed: false` instead of false positives.
-- **Machine-readable:** Pull-based JSON and RSS feeds for GRC, TPRM, Slack, Teams, or SIEM workflows.
+- **Build command:** `node build.mjs` (Node.js 22+, zero npm dependencies)
+- **Output directory:** `dist/` (pre-rendered homepage, individual `/v/<vendor>/<doc>/` SEO pages with Schema.org `Dataset` JSON-LD, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `openapi.json`, and `feed.xml`)
+- **Schedule:** Rebuilt automatically every morning at `06:30 UTC` via GitHub Actions (plus on-demand `workflow_dispatch` after the `06:25 UTC` self-healing verification) and deployed to Cloudflare Pages project `aivendorledger-hub`.
+- **Offline Verifier & Daily Merkle Log:** https://github.com/cadan19/avl-verify
 
-## Disclaimer & Contact
-Informational metadata and cryptographic digests only; no legal advice or vendor affiliation.  
-Corrections or public source suggestions: `ops@aivendorledger.org`
+## Digest-Only Boundary
+
+Only factual SHA-256 digests, HTTP metadata, and RFC 3161 timestamps are rendered. No copyrighted vendor policy text is stored or redistributed.
